@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>I'm Truly Sorry</title>
+    <!-- Google Fonts for elegant typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Merriweather:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        /* Reset and base styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Lato', sans-serif;
+            background: linear-gradient(135deg, #F5F5DC, #F5DEB3, #FFE4E1, #D3D3D3); /* Cream, beige, light blush, soft gray */
+            color: #333;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 10px 20px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            z-index: 100;
+        }
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+        nav a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 400;
+            transition: color 0.3s ease;
+        }
+        nav a:hover {
+            color: #FFE4E1;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 100px 20px 50px; /* Extra top padding for nav */
+            text-align: center;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 20px;
+            margin: 20px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            animation: fadeIn 1s ease-out;
+        }
+        .hero h1 {
+            font-family: 'Merriweather', serif;
+            font-size: 3rem;
+            color: #D3D3D3;
+            margin-bottom: 20px;
+            position: relative;
+        }
+        .hero h1::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 2px;
+            background: #FFE4E1;
+            animation: underline 2s ease-out 1s forwards;
+        }
+        @keyframes underline {
+            to { width: 200px; }
+        }
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto;
+            contenteditable: true; /* Editable paragraph */
+            outline: none;
+            border-bottom: 1px solid transparent;
+            transition: border-bottom 0.3s ease;
+        }
+        .hero p:focus {
+            border-bottom: 1px solid #FFE4E1;
+        }
+
+        /* Message Section */
+        .message {
+            padding: 50px 20px;
+            text-align: center;
+        }
+        .message h2 {
+            font-family: 'Merriweather', serif;
+            font-size: 2rem;
+            color: #F5DEB3;
+            margin-bottom: 30px;
+        }
+        .message textarea {
+            width: 100%;
+            max-width: 600px;
+            height: 150px;
+            padding: 15px;
+            border: 1px solid #D3D3D3;
+            border-radius: 10px;
+            font-family: 'Lato', sans-serif;
+            font-size: 1rem;
+            resize: vertical;
+            outline: none;
+            transition: border-color 0.3s ease;
+        }
+        .message textarea:focus {
+            border-color: #FFE4E1;
+        }
+        .message textarea::placeholder {
+            color: #999;
+        }
+
+        /* Understanding Section */
+        .understanding {
+            padding: 50px 20px;
+            text-align: center;
+        }
+        .understanding h2 {
+            font-family: 'Merriweather', serif;
+            font-size: 2rem;
+            color: #F5F5DC;
+            margin-bottom: 30px;
+        }
+        .cards {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+        }
+        .card {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            padding: 20px;
+            width: 250px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            animation: fadeInUp 1s ease-out;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+        }
+        .card p {
+            font-size: 1.1rem;
+            color: #333;
+        }
+
+        /* Interactive Feature */
+        .interactive {
+            text-align: center;
+            padding: 50px 20px;
+        }
+        .hear-btn {
+            background: linear-gradient(45deg, #F5DEB3, #FFE4E1);
+            border: none;
+            border-radius: 50px;
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+        .hear-btn:hover {
+            transform: scale(1.05);
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            animation: fadeIn 0.5s ease;
+        }
+        .modal-content {
+            background: rgba(255, 255, 255, 0.95);
+            margin: 15% auto;
+            padding: 20px;
+            border-radius: 20px;
+            width: 80%;
+            max-width: 400px;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+            animation: slideIn 0.5s ease;
+        }
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .close:hover {
+            color: black;
+        }
+
+        /* Floating Particles */
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 50%;
+            animation: floatParticle 8s linear infinite;
+            pointer-events: none;
+        }
+        @keyframes floatParticle {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 0.5; }
+            100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* Music Toggle */
+        .music-toggle {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.9);
+            border: none;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            cursor: pointer;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes slideIn {
+            from { transform: translateY(-50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.8);
+            margin: 20px;
+            border-radius: 20px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+        footer p {
+            font-family: 'Merriweather', serif;
+            font-size: 1.2rem;
+            color: #D3D3D3;
+        }
+
+        /* Mobile Responsiveness */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2rem; }
+            .card { width: 100%; max-width: 300px; }
+            nav ul { flex-direction: column; gap: 10px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <ul>
+            <li><a href="#hero">Home</a></li>
+            <li><a href="#message">Message</a></li>
+            <li><a href="#understanding">Understanding</a></li>
+            <li><a href="#interactive">Hear Me Out</a></li>
+        </ul>
+    </nav>
+
+    <!-- Floating Particles Container -->
+    <div id="particles-container"></div>
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero">
+        <h1>I’m Truly Sorry.</h1>
+        <p contenteditable="true" id="apology-para">I recognize that my actions made you feel guilty, and I'm deeply sorry for that. I take full responsibility and want to make amends.</p>
+    </section>
+
+    <!-- Message Section -->
+    <section id="message" class="message">
+        <h2>Your Personal Apology</h2>
+        <textarea id="apology-textarea" placeholder="I never meant to make you feel guilty. I take responsibility for how my words/actions affected you…"></textarea>
+    </section>
+
+    <!-- Understanding Section -->
+    <section id="understanding" class="understanding">
+        <h2>Understanding You</h2>
+        <div class="cards">
+            <div class="card">
+                <p>Your feelings are valid.</p>
+            </div>
+            <div class="card">
+                <p>You deserve understanding.</p>
+            </div>
+            <div class="card">
+                <p>I’m working on being better.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Feature -->
+    <section id="interactive" class="interactive">
+        <button class="hear-btn" id="hear-btn">Click if you’re willing to hear me out</button>
+    </section>
+
+    <!-- Modal -->
+    <div id="hear-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" id="close-modal">&times;</span>
+            <h2>From My Heart</h2>
+            <p>I care about you more than my ego. I’m learning. I’m trying.</p>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>Thank you for your patience.</p>
+    </footer>
+
+    <!-- Music Toggle -->
+    <button class="music-toggle" id="music-toggle">🎵</button>
+    <audio id="bg-music" loop muted>
+        <source src="https://www.soundjay.com/misc/sounds/bell-ringing-05.wav" type="audio/wav"> <!-- Placeholder; replace with a soft track if needed -->
+    </audio>
+
+    <script>
+        // Smooth scrolling for navigation
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                target.scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+
+        // Modal elements
+        const modal = document.getElementById('hear-modal');
+        const hearBtn = document.getElementById('hear-btn');
+        const closeBtn = document.getElementById('close-modal');
+
+        // Open modal
+        hearBtn.onclick = function() {
+            modal.style.display = 'block';
+        };
+
+        // Close modal
+        closeBtn.onclick = function() {
+            modal.style.display = 'none';
+        };
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            if (event.target === modal) {
+                modal.style.display = 'none';
+            }
+        };
+
+        // Floating particles animation
+        const particlesContainer = document.getElementById('particles-container');
+        function createParticle() {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.left = Math.random() * 100 + 'vw';
+            particle.style.animationDuration = (Math.random() * 4 + 4) + 's';
+            particlesContainer.appendChild(particle);
+
+            setTimeout(() => {
+                particle.remove();
+            }, 8000);
+        }
+        setInterval(createParticle, 3000);
+
+        // Music toggle
+        const musicToggle = document.getElementById('music-toggle');
+        const bgMusic = document.getElementById('bg-music');
+        let isPlaying = false;
+        musicToggle.onclick = function() {
+            if (isPlaying) {
+                bgMusic.pause();
+                musicToggle.textContent = '🎵';
+            } else {
+                bgMusic.play();
+                musicToggle.textContent = '🔇';
+            }
+            isPlaying = !isPlaying;
+        };
+
+        // localStorage for editable content
+        const apologyPara = document.getElementById('apology-para');
+        const apologyTextarea = document.getElementById('apology-textarea');
+
+        // Load saved content
+        window.onload = function() {
+            const savedPara = localStorage.getItem('apologyPara');
+            const savedTextarea = localStorage.getItem('apologyTextarea');
+            if (savedPara) apologyPara.textContent = savedPara;
+            if (savedTextarea) apologyTextarea.value = savedTextarea;
+        };
+
+        // Save on input
+        apologyPara.addEventListener('input', () => {
+            localStorage.setItem('apologyPara', apologyPara.textContent);
+        });
+        apologyTextarea.addEventListener('input', () => {
+            localStorage.setItem('apologyTextarea', apologyTextarea.value);
+        });
+    </script>
+</body>
+</html>
